@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saco"
+version = "0.1.0"
+description = "Sentinel AI Compliance Orchestrator"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "fastapi==0.115.12",
+  "uvicorn[standard]==0.34.0",
+  "pydantic==2.11.4",
+  "pydantic-settings==2.9.1",
+  "python-dotenv==1.0.1",
+  "httpx==0.28.1",
+  "openai==1.76.2",
+  "streamlit==1.44.1",
+  "pandas==2.2.3",
+  "plotly==6.0.1",
+  "azure-identity==1.20.0",
+  "azure-monitor-query==1.4.0",
+  "azure-keyvault-secrets==4.9.0",
+  "pytest==8.3.5",
+  "pytest-asyncio==0.26.0"
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+include = ["src*"]
